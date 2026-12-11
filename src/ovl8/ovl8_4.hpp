@@ -1,14 +1,14 @@
 #ifndef _OVL8_4_H
 #define _OVL8_4_H
 
-#include "ovl8/ovl8_5.hpp"
-#include "ovl8/ovl8_6.hpp"
+#include "ovl8_5.hpp"
+#include "ovl8_6.hpp"
 
 class Unk80372790 : public Unk803751C0 {
 public:
     Unk80372790();
     Unk80372790(UnkA1* arg3);
-    Unk80372790* func_ovl8_80372908(UnkA1* arg1);
+    static void* func_ovl8_80372908(Unk80372790* arg0, UnkA1* arg1);
     virtual ~Unk80372790();
 
     virtual GObj* func_ovl8_80372A3C(void);
@@ -42,7 +42,7 @@ public:
 
 protected:
 // 0x24 start
-    s32 (*unk24)(s32 arg1, void* arg2);
+    s32 (*ovl84unk24)(s32 arg1, void* arg2);
     Unk80372790_Unk28* unk28;
     u8 pad8[0xC];
 };

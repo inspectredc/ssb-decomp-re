@@ -1,7 +1,7 @@
 #ifndef _OVL8_13_2_H
 #define _OVL8_13_2_H
 
-#include "ovl8/ovl8_13.hpp"
+#include "ovl8_13.hpp"
 
 extern "C" void func_ovl8_8037DD60(Sprite* arg0, char* arg1);
 extern "C" void func_ovl8_8037DFCC(s16 arg0, s16 arg1);

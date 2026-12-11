@@ -1,7 +1,7 @@
 #ifndef _OVL8_3_2_H
 #define _OVL8_3_2_H
 
-#include "ovl8/ovl8_3.hpp"
+#include "ovl8_3.hpp"
 
 class Unk80372430 : public Unk80371FB0 {
 public:

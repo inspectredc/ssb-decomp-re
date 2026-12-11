@@ -1,6 +1,6 @@
-#include "ovl8/ovl8_13_3.hpp"
-#include "ovl8/ovl8_13_2.hpp"
-#include "ovl8/ovl8_13.hpp"
+#include "ovl8_13_3.hpp"
+#include "ovl8_13_2.hpp"
+#include "ovl8_13.hpp"
 
 extern SYColorRGBA D_ovl8_80389F4C;
 extern SYColorRGBA D_ovl8_80389F50;
@@ -13,8 +13,8 @@ extern "C" void func_ovl8_8037B434(Sprite*, DBMenuPosition*, s32, SYColorRGBA*);
 extern "C" void func_ovl8_8037D9D0(SYColorRGBA*);
 extern "C" void func_ovl8_8037A5B8(Sprite*, Vec2h*, SYColorRGBA*);
 
-Unk8037E830* Unk8037E830::func_ovl8_8037E830(Unk80372790* arg0, UnkA1* arg1) {
-    void* raw;
+void* Unk8037E830::func_ovl8_8037E830(Unk80372790* arg0, UnkA1* arg1) {
+    UNUSED s32 pad = 0;
     s32 sp2C;
 
     if (arg1->unk10 == 2) {
@@ -23,15 +23,14 @@ Unk8037E830* Unk8037E830::func_ovl8_8037E830(Unk80372790* arg0, UnkA1* arg1) {
         sp2C = 3;
     }
 
-    raw = ::operator new(sizeof(Unk8037E830));
-    return new (raw) Unk8037E830(arg1, sp2C, (char*)arg1->unk24, arg0);
+    return new Unk8037E830(arg1, sp2C, (char*)arg1->unk24, arg0);
 }
 
 Unk8037E830::Unk8037E830() {
 }
 
 Unk8037E830::Unk8037E830(UnkA1* arg1, s32 arg2, char* arg3, Unk80372790* arg4) : Unk8037C710(arg1, NULL, NULL, arg4) {
-    s32 pad = 0;
+    UNUSED s32 pad = 0;
     Sprite* temp_v0;
     s32 var_v0;
     s32 sp40;

@@ -1,17 +1,14 @@
-#include "ovl8/ovl8_14.hpp"
-#include "ovl8/ovl8_13_2.hpp"
+#include "ovl8_14.hpp"
+#include "ovl8_13_2.hpp"
 
 extern SYColorRGBA D_ovl8_80389F4C;
 extern SYColorRGBA D_ovl8_80389F50;
 
 extern "C" void func_ovl8_8037B434(Sprite*, DBMenuPosition*, s32, SYColorRGBA*);
-extern "C" void func_ovl8_8037A5B8(Sprite*, Vec2h*,SYColorRGBA*);
+extern "C" void func_ovl8_8037A5B8(Sprite*, Vec2h*, SYColorRGBA*);
 
-Unk8037EE64* Unk8037EE64::func_ovl8_8037E830(Unk80372790* arg0, UnkA1* arg1) {
-    void* raw;
-
-    raw = ::operator new(sizeof(Unk8037EE64));
-    return new (raw) Unk8037EE64(arg1, (char*)arg1->unk24, arg0);
+void* Unk8037EE64::func_ovl8_8037EE00(Unk80372790* arg0, UnkA1* arg1) {
+    return new Unk8037EE64(arg1, (char*)arg1->unk24, arg0);
 }
 
 Unk8037EE64::Unk8037EE64() {
@@ -57,17 +54,17 @@ void Unk8037EE64::func_ovl8_80371D00() {
     if (this->ovl85unk0 != 0.0f) {
         func_ovl8_8037B434(sp5C, &sp50, 1, &this->unk18);
         func_ovl8_8037D9D0(&D_ovl8_80389F50);
-        sp4C.x = sp50.x + 6; sp4C.y = sp50.y + 6;
+        sp4C.x = sp50.pos.x + 6; sp4C.y = sp50.pos.y + 6;
         func_ovl8_8037A5B8(sp5C, &sp4C, &sp48);
         func_ovl8_8037D9B4(&sp48);
-        func_ovl8_8037DFCC(sp50.x + (sp50.w / 2) - (sp58 / 2) + 1, sp50.y + 3);
+        func_ovl8_8037DFCC(sp50.pos.x + (sp50.w / 2) - (sp58 / 2) + 1, sp50.pos.y + 3);
     } else {
         func_ovl8_8037B434(sp5C, &sp50, 0, &this->unk18);
         func_ovl8_8037D9D0(&D_ovl8_80389F4C);
-        sp4C.x = sp50.x + 6; sp4C.y = sp50.y + 6;
+        sp4C.x = sp50.pos.x + 6; sp4C.y = sp50.pos.y + 6;
         func_ovl8_8037A5B8(sp5C, &sp4C, &sp48);
         func_ovl8_8037D9B4(&sp48);
-        func_ovl8_8037DFCC(sp50.x + (sp50.w / 2) - (sp58 / 2), sp50.y + (sp50.h / 2) - (func_ovl8_8037E80C() / 2));
+        func_ovl8_8037DFCC(sp50.pos.x + (sp50.w / 2) - (sp58 / 2), sp50.pos.y + (sp50.h / 2) - (func_ovl8_8037E80C() / 2));
     }
     func_ovl8_8037DD60(sp5C, this->ovl85unkC);
     func_ovl8_8037D908(&sp34);

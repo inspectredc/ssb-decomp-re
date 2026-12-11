@@ -1,7 +1,7 @@
 #ifndef _OVL8_2_H
 #define _OVL8_2_H
 
-#include "ovl8/libC.hpp"
+#include "libC.hpp"
 extern "C" {
 #include <sys/objtypes.h>
 }
@@ -15,8 +15,7 @@ typedef struct menuCursorStruct {
 } menuCursorStruct;
 
 typedef struct DBMenuPosition {
-	s16 x;
-	s16 y;
+	Vec2h pos;
 	u16 w;
 	u16 h;
 } DBMenuPosition;
@@ -29,15 +28,28 @@ typedef struct UnkA1 {
     s32 unk14;
     s32 unk18;
     s16 unk1C;
-    u8 pad20[0x4];
-    Sprite* unk24;
+    s32 unk20;
+    void* unk24;
 } UnkA1;
+
+typedef struct ovl8_803717E0_Unk2C {
+    u16 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+} ovl8_803717E0_Unk2C;
 
 class ovl8_803717E0 {
 public:
     ovl8_803717E0();
     ovl8_803717E0(UnkA1* arg1);
-    ovl8_803717E0* func_ovl8_80371878(UnkA1* arg1);
+    static void* operator new(size_t size) {
+        return ::operator new(size);
+    }
+    static void* func_ovl8_80371878(Unk80372790* arg0, UnkA1* arg1);
     virtual ~ovl8_803717E0();
 
     virtual void func_ovl8_803718FC(void);
@@ -47,7 +59,7 @@ public:
     virtual void func_ovl8_80371970(void);
     virtual void func_ovl8_80371978(void);
     virtual void func_ovl8_80371980(Vec2h* arg1);
-    virtual void func_ovl8_803719A4(Sprite* arg1);
+    virtual void func_ovl8_803719A4(Vec2h* arg1);
     virtual void func_ovl8_803719C8(Vec2h* arg1);
     virtual void func_ovl8_80371A2C(void);
     virtual void func_ovl8_80371ABC(void);
@@ -100,13 +112,7 @@ public:
     s32 unk20;
     u16 unk24;
     s32 unk28;
-    u16 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    s32 unk3C;
-    s32 unk40;
-    s32 unk44;
+    ovl8_803717E0_Unk2C unk2C;
     GObj* unk48;
     Unk80372790* unk4C;
     u8 unk50;

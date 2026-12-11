@@ -1,9 +1,8 @@
-#include "ovl8/ovl8_7.hpp"
-#include "ovl8/ovl8_4.hpp"
+#include "ovl8_7.hpp"
+#include "ovl8_4.hpp"
 
 extern "C" void func_ovl8_8037B3E4(Sprite*);
 extern "C" Sprite* func_ovl8_8037ACAC(s32, s32, s32, s32, s32);
-extern "C" void func_ovl8_8037B46C(Sprite*, DBMenuPosition*, void*, s32);
 extern "C" void func_ovl8_80376B60(s32 arg0, SYColorRGBA* arg1, void* arg2);
 extern "C" void func_ovl8_80377AEC(Sprite* arg0, DBMenuPosition* arg1, SYColorRGBA* arg2, s32 arg3);
 extern "C" void func_ovl8_8037BE34(GObj* arg0);
@@ -45,29 +44,28 @@ Unk80376530::Unk80376530(UnkA1* arg1, Sprite* arg2, s32 arg3) : Unk80372790(arg1
             *((s16*)this->ovl83unk8->LUT + 255) = sp34;
         } else {
             sp44 = arg1->unk0;
-            sp44.x = 0;
-            sp44.y = 0;
+            sp44.pos.x = 0;
+            sp44.pos.y = 0;
             func_ovl8_80377AEC(this->ovl83unk8, &sp44, &arg1->unkC, 4);
         }
         func_ovl8_803723AC((s32)this, this->ovl83unk8, func_ovl8_8037BE34, func_ovl8_8037BE94, arg3);
-        this->unk2.x = arg1->unk0.x;
-        this->unk2.y = arg1->unk0.y;
-        func_ovl8_80371DC0(arg1->unk0.x, arg1->unk0.y);
+        this->unk2.pos.x = arg1->unk0.pos.x;
+        this->unk2.pos.y = arg1->unk0.pos.y;
+        func_ovl8_80371DC0(arg1->unk0.pos.x, arg1->unk0.pos.y);
     } else if (arg2 != (void* )-1) {
         this->ovl83unk8 = arg2;
         func_ovl8_803723AC((s32)this, arg2, func_ovl8_8037BE34, func_ovl8_8037BE94, arg3);
-        this->unk2.x = arg1->unk0.x;
-        this->unk2.y = arg1->unk0.y;
-        func_ovl8_80371DC0(arg1->unk0.x, arg1->unk0.y);
+        this->unk2.pos.x = arg1->unk0.pos.x;
+        this->unk2.pos.y = arg1->unk0.pos.y;
+        func_ovl8_80371DC0(arg1->unk0.pos.x, arg1->unk0.pos.y);
     }
-    if (arg1->unk0.x == -0x2710) {
+    if (arg1->unk0.pos.x == -10000) {
         func_ovl8_803772AC(this);
     }
 }
 
-Unk80376530* Unk80376530::func_ovl8_80376848(UnkA1* arg1) {
+void* Unk80376530::func_ovl8_80376848(Unk80372790* arg0, UnkA1* arg1) {
     s32 sp20;
-    void* raw;
 
     switch (arg1->unk14) {
         case 'BFHW':
@@ -79,8 +77,7 @@ Unk80376530* Unk80376530::func_ovl8_80376848(UnkA1* arg1) {
             break;
     }
 
-    raw = ::operator new(sizeof(Unk80376530));
-    return new (raw) Unk80376530(arg1, arg1->unk24, sp20);
+    return new Unk80376530(arg1, (Sprite*)arg1->unk24, sp20);
 }
 
 Unk80376530::~Unk80376530() {
@@ -111,7 +108,7 @@ void Unk80376530::func_ovl8_80371ABC() {
 }
 
 void Unk80376530::func_ovl8_80371D64(s16 arg1, s16 arg2) {
-    spMove(this->ovl83unk8, this->unk2.x + arg1, this->unk2.y + arg2);
+    spMove(this->ovl83unk8, this->unk2.pos.x + arg1, this->unk2.pos.y + arg2);
 }
 
 void Unk80376530::func_ovl8_80371DC0(s16 arg1, s16 arg2) {

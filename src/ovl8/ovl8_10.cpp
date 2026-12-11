@@ -1,4 +1,4 @@
-#include "ovl8/ovl8_10.hpp"
+#include "ovl8_10.hpp"
 
 extern "C" {
 #include <sys/objman.h>

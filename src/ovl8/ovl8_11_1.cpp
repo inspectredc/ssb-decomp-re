@@ -1,9 +1,9 @@
-#include "ovl8/ovl8_11_1.hpp"
+#include "ovl8_11_1.hpp"
 
 extern "C" void func_ovl8_803787C0(Sprite* src_sprite, Sprite* dst_sprite, DBMenuPosition* src_rect, Vec2h* dst_rect);
 
-Unk8037CAF0* Unk8037CAF0::func_ovl8_8037CA60(Unk80372790* arg0, UnkA1* arg1) {
-    void* raw;
+void* Unk8037CAF0::func_ovl8_8037CA60(Unk80372790* arg0, UnkA1* arg1) {
+    UNUSED s32 pad = 0;
     Sprite* sp2C;
     Sprite* sp28;
 
@@ -14,8 +14,7 @@ Unk8037CAF0* Unk8037CAF0::func_ovl8_8037CA60(Unk80372790* arg0, UnkA1* arg1) {
         sp28 = ((Sprite**)arg1->unk24)[1];
     }
 
-    raw = ::operator new(sizeof(Unk8037CAF0));
-    return new (raw) Unk8037CAF0(arg1, sp2C, sp28, arg0);
+    return new Unk8037CAF0(arg1, sp2C, sp28, arg0);
 }
 
 Unk8037CAF0::Unk8037CAF0 () {
@@ -58,9 +57,9 @@ void Unk8037CAF0::func_ovl8_80371D00() {
     sp30 = (this->ovl85unk0 != 0.0f) ? (this->unk40 ? this->unk40 : this->unk44) : this->unk44;
     if (sp30 != NULL) {
         this->func_ovl8_80371C50(&sp28);
-        sp24.x = sp28.x;
-        sp24.y = sp28.y;
-        sp28.x = sp28.y = 0;
+        sp24.x = sp28.pos.x;
+        sp24.y = sp28.pos.y;
+        sp28.pos.x = sp28.pos.y = 0;
         sp34 = this->func_ovl8_80371CB8();
         func_ovl8_803787C0(sp30, sp34, &sp28, &sp24);
     }

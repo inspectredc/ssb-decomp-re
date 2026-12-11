@@ -1,7 +1,7 @@
-#include "ovl8/ovl8_2.hpp"
-#include "ovl8/ovl8_4.hpp"
-#include "ovl8/ovl8_5.hpp"
-#include "ovl8/ovl8_13.hpp"
+#include "ovl8_2.hpp"
+#include "ovl8_4.hpp"
+#include "ovl8_5.hpp"
+#include "ovl8_13.hpp"
 
 extern "C"
 {
@@ -13,11 +13,9 @@ extern "C" void func_ovl8_8037726C(Vec2h*);
 extern "C" void stringCopyCount(char* target, char* source, s32 count);
 extern "C" u32 func_ovl8_80377244(void);
 
-Unk80372790_Unk28* func_ovl8_80373350(Unk80372790* arg1, UnkA1* arg2)
+void* func_ovl8_80373350(Unk80372790* arg1, UnkA1* arg2)
 {
-	void* raw = ::operator new(sizeof(Unk80372790_Unk28));
-
-	return new (raw) Unk80372790_Unk28(arg2, arg1);
+	return new Unk80372790_Unk28(arg2, arg1);
 }
 
 Unk80372790_Unk28::Unk80372790_Unk28() { func_ovl8_803735E4(); }
@@ -261,9 +259,9 @@ s32 Unk80373C10::func_ovl8_8037383C(menuCursorStruct* arg1)
 
 	this->func_ovl8_80373B84(var_s6, 1, 0, &sp6C);
 
-	if (this->unk2C == NULL)
+	if (this->unk2C.unk0 == 0)
 	{
-		while (func_ovl8_80377244() & this->unk30)
+		while (func_ovl8_80377244() & this->unk2C.unk4)
 		{
 			func_ovl8_8037726C(&sp6C);
 			this->func_ovl8_803719C8(&sp6C);

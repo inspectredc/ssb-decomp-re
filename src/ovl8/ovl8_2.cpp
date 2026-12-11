@@ -1,15 +1,13 @@
-#include "ovl8/ovl8_2.hpp"
-#include "ovl8/ovl8_4.hpp"
+#include "ovl8_2.hpp"
+#include "ovl8_4.hpp"
 
 ovl8_803717E0::ovl8_803717E0() { func_ovl8_80371EA0(); }
 
 ovl8_803717E0::ovl8_803717E0(UnkA1* arg1) { func_ovl8_80371ECC(arg1); }
 
-ovl8_803717E0* ovl8_803717E0::func_ovl8_80371878(UnkA1* arg1)
+void* ovl8_803717E0::func_ovl8_80371878(Unk80372790* arg0, UnkA1* arg1)
 {
-	void* raw = ::operator new(sizeof(ovl8_803717E0));
-
-	return new (raw) ovl8_803717E0(arg1);
+    return new ovl8_803717E0(arg1);
 }
 
 ovl8_803717E0::~ovl8_803717E0() {}
@@ -36,14 +34,14 @@ void ovl8_803717E0::func_ovl8_80371978() {}
 
 void ovl8_803717E0::func_ovl8_80371980(Vec2h* arg1)
 {
-	arg1->x -= this->unk2.x;
-	arg1->y -= this->unk2.y;
+	arg1->x -= this->unk2.pos.x;
+	arg1->y -= this->unk2.pos.y;
 }
 
-void ovl8_803717E0::func_ovl8_803719A4(Sprite* arg1)
+void ovl8_803717E0::func_ovl8_803719A4(Vec2h* arg1)
 {
-	arg1->x += this->unk2.x;
-	arg1->y += this->unk2.y;
+	arg1->x += this->unk2.pos.x;
+	arg1->y += this->unk2.pos.y;
 }
 
 void ovl8_803717E0::func_ovl8_803719C8(Vec2h* arg1)
@@ -118,14 +116,14 @@ void ovl8_803717E0::func_ovl8_80371C50(DBMenuPosition* arg1)
 	*arg1 = this->unk2;
 	if (this->unk4C == 0)
 	{
-		arg1->x = arg1->y = 0;
+		arg1->pos.x = arg1->pos.y = 0;
 	}
 }
 
 void ovl8_803717E0::func_ovl8_80371C8C(DBMenuPosition* arg1)
 {
 	*arg1 = this->unk2;
-	arg1->x = arg1->y = 0;
+	arg1->pos.x = arg1->pos.y = 0;
 }
 
 Sprite* ovl8_803717E0::func_ovl8_80371CB8()
@@ -142,7 +140,7 @@ void ovl8_803717E0::func_ovl8_80371D00() {}
 void ovl8_803717E0::func_ovl8_80371D08(s16 arg1, s16 arg2)
 {
 	// clang-format off
-	this->unk2.x += arg1; this->unk2.y += arg2;
+	this->unk2.pos.x += arg1; this->unk2.pos.y += arg2;
 	// clang-format on
 	this->func_ovl8_80371D64(arg1, arg2);
 }
@@ -152,7 +150,7 @@ void ovl8_803717E0::func_ovl8_80371D64(s16 /* arg1 */, s16 /* arg2 */) {}
 void ovl8_803717E0::func_ovl8_80371D74(s16 arg1, s16 arg2)
 {
 	// clang-format off
-	this->unk2.x = arg1; this->unk2.y = arg2;
+	this->unk2.pos.x = arg1; this->unk2.pos.y = arg2;
 	// clang-format on
 	this->func_ovl8_80371DC0(arg1, arg2);
 }
@@ -216,11 +214,11 @@ void ovl8_803717E0::func_ovl8_80371ECC(UnkA1* arg1)
 	this->unkC = arg1->unk18;
 	this->unk10 = arg1->unk14;
 	this->unk24 = arg1->unk10;
-	this->unk2C = 0;
-	this->unk30 = 0x8000;
-	this->unk34 = 0x4000;
-	this->unk38 = 0x800;
-	this->unk3C = 0x400;
-	this->unk40 = 0x100;
-	this->unk44 = 0x200;
+	this->unk2C.unk0 = 0;
+	this->unk2C.unk4 = 0x8000;
+	this->unk2C.unk8 = 0x4000;
+	this->unk2C.unkC = 0x800;
+	this->unk2C.unk10 = 0x400;
+	this->unk2C.unk14 = 0x100;
+	this->unk2C.unk18 = 0x200;
 }

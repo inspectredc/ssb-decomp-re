@@ -1,10 +1,10 @@
 #ifndef _OVL8_6_1_H
 #define _OVL8_6_1_H
 
-#include "ovl8/ovl8_2.hpp"
-#include "ovl8/ovl8_3.hpp"
-#include "ovl8/ovl8_3_2.hpp"
-#include "ovl8/ovl8_4.hpp"
+#include "ovl8_2.hpp"
+#include "ovl8_3.hpp"
+#include "ovl8_3_2.hpp"
+#include "ovl8_4.hpp"
 
 typedef struct Vec2hPair {
     Vec2h unk0;
@@ -43,7 +43,7 @@ protected:
 class Unk80376010 : public Unk80372790, public Unk80371FB0 {
 public:
     Unk80376010(UnkA1* arg1, s32 arg2);
-    Unk80376010* func_ovl8_80376164(UnkA1* arg1);
+    static void* func_ovl8_80376164(Unk80372790* arg0, UnkA1* arg1);
     virtual ~Unk80376010();
 
     virtual GObj* func_ovl8_80372A3C(void);

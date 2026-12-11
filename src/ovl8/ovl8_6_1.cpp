@@ -1,4 +1,4 @@
-#include "ovl8/ovl8_6_1.hpp"
+#include "ovl8_6_1.hpp"
 
 extern "C" {
 #include <sys/obj.h>
@@ -196,14 +196,13 @@ Unk80376010::Unk80376010(UnkA1* arg1, s32 arg2) : Unk80372790(arg1), Unk80371FB0
         this->func_ovl8_803755C4();
     }
     func_ovl8_803723AC((s32)this, NULL, func_ovl8_8037BE34, func_ovl8_8037BE94, arg2);
-    if (arg1->unk0.x == -0x2710) {
+    if (arg1->unk0.pos.x == -10000) {
         func_ovl8_803772AC(this);
     }
 }
 
-Unk80376010* Unk80376010::func_ovl8_80376164(UnkA1* arg1) {
+void* Unk80376010::func_ovl8_80376164(Unk80372790* arg0, UnkA1* arg1) {
     s32 sp20;
-    void* raw;
 
     switch (arg1->unk14) {
         case 'FFHW':
@@ -215,8 +214,7 @@ Unk80376010* Unk80376010::func_ovl8_80376164(UnkA1* arg1) {
             break;
     }
 
-    raw = ::operator new(sizeof(Unk80376010));
-    return new (raw) Unk80376010(arg1, sp20);
+    return new Unk80376010(arg1, sp20);
 }
 
 Unk80376010::~Unk80376010() {
@@ -235,7 +233,7 @@ void Unk80376010::func_ovl8_80371ABC() {
         gDPSetCycleType(gSYTaskmanDLHeads[0]++, G_CYC_FILL);
         gDPSetFillColor(gSYTaskmanDLHeads[0]++, syVideoGetFillColor(GPACK_RGBA8888(this->unk18.r, this->unk18.g, this->unk18.b, this->unk18.a)));
         gfx = gSYTaskmanDLHeads[0]++;
-        gDPFillRectangle(gfx, this->unk2.x, this->unk2.y, this->unk2.x + this->unk2.w - 1, this->unk2.y + this->unk2.h - 1);
+        gDPFillRectangle(gfx, this->unk2.pos.x, this->unk2.pos.y, this->unk2.pos.x + this->unk2.w - 1, this->unk2.pos.y + this->unk2.h - 1);
         gDPSetCycleType(gSYTaskmanDLHeads[0]++, G_CYC_1CYCLE);
     }
     Unk803751C0::func_ovl8_80371ABC();

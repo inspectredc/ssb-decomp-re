@@ -1,5 +1,5 @@
-#include "ovl8/ovl8_3_2.hpp"
-#include "ovl8/ovl8_4.hpp"
+#include "ovl8_3_2.hpp"
+#include "ovl8_4.hpp"
 
 Unk80372430::Unk80372430() { func_ovl8_8037277C(); }
 
@@ -24,7 +24,7 @@ void Unk80372430::func_ovl8_80371ABC()
 	{
 		this->get4C()->func_ovl8_80371C2C(&sp3C);
 		this->func_ovl8_80371C2C(&sp34);
-		spMove(temp_v0, sp3C.x + sp34.x, sp3C.y + sp34.y);
+		spMove(temp_v0, sp3C.pos.x + sp34.pos.x, sp3C.pos.y + sp34.pos.y);
 		temp_v0->rsp_dl_next = gSYTaskmanDLHeads[0];
 		spDraw(temp_v0);
 		gSYTaskmanDLHeads[0] = temp_v0->rsp_dl_next - 1;
@@ -43,7 +43,7 @@ void Unk80372430::func_ovl8_80371DEC()
 	{
 		temp_a2->func_ovl8_80371C2C(&sp2C);
 		this->func_ovl8_80371C2C(&sp24);
-		this->func_ovl8_80372348(sp2C.x + sp24.x, sp2C.y + sp24.y);
+		this->func_ovl8_80372348(sp2C.pos.x + sp24.pos.x, sp2C.pos.y + sp24.pos.y);
 	}
 }
 

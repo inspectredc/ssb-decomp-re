@@ -1,5 +1,5 @@
-#include "ovl8/ovl8_13.hpp"
-#include "ovl8/ovl8_13_2.hpp"
+#include "ovl8_13.hpp"
+#include "ovl8_13_2.hpp"
 
 extern "C" {
 #include <sys/controller.h>

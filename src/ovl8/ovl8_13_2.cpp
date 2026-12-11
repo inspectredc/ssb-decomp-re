@@ -1,4 +1,4 @@
-#include "ovl8/ovl8_13.hpp"
+#include "ovl8_13.hpp"
 
 extern Vec2h D_8038F000_1AB6D0;
 extern DBFont D_8038F008_1AB6D8;
@@ -46,7 +46,7 @@ void func_ovl8_8037DE1C(Sprite* arg0, u8* arg1, DBMenuPosition* arg2) {
                     }
                     var_s3 = ((D_8038F008_1AB6D8.width - D_8038F008_1AB6D8.unk8[var_v1].left_padding) - D_8038F008_1AB6D8.unk8[var_v1].right_padding) + D_8038F044_1AB714;
                 }
-                if ((D_8038F000_1AB6D0.x + var_s3) >= (arg2->x + arg2->w)) {
+                if ((D_8038F000_1AB6D0.x + var_s3) >= (arg2->pos.x + arg2->w)) {
                     D_8038F000_1AB6D0.x = temp_s6;
                     D_8038F000_1AB6D0.y += D_8038F008_1AB6D8.height + D_8038F046_1AB716;
                 }

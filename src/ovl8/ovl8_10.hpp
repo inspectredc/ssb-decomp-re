@@ -1,7 +1,7 @@
 #ifndef _OVL8_10_H
 #define _OVL8_10_H
 
-#include "ovl8/libC.hpp"
+#include "libC.hpp"
 extern "C" {
 #include <sys/objtypes.h>
 }

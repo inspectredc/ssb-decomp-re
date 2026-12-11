@@ -1,4 +1,4 @@
-#include "ovl8/ovl8_3.hpp"
+#include "ovl8_3.hpp"
 extern "C"
 {
 #include "sys/obj.h"
@@ -40,7 +40,7 @@ void Unk80371FB0::func_ovl8_80371ABC()
 
 void Unk80371FB0::func_ovl8_803721E8(DBMenuPosition* arg1)
 {
-	arg1->x = arg1->y = 0;
+	arg1->pos.x = arg1->pos.y = 0;
 	if (this->ovl83unk8 != NULL)
 	{
 		arg1->w = this->ovl83unk8->width;
@@ -54,12 +54,12 @@ void Unk80371FB0::func_ovl8_803721E8(DBMenuPosition* arg1)
 
 void Unk80371FB0::func_ovl8_80371C50(DBMenuPosition* arg1) { this->func_ovl8_803721E8(arg1); }
 
-extern "C" void func_ovl8_80377AEC(Sprite* arg0, s16* arg1, SYColorRGBA* arg2, s32 arg3);
+extern "C" void func_ovl8_80377AEC(Sprite* arg0, DBMenuPosition* arg1, SYColorRGBA* arg2, s32 arg3);
 extern "C" void func_ovl8_803787C0(Sprite* src_sprite, Sprite* dst_sprite, DBMenuPosition* src_rect, Vec2h* dst_rect);
 extern "C" s32 func_ovl8_8037BF68(s32 user_data, Sprite* sprite, void (*proc)(GObj*), void (*proc_display)(GObj*),
 								  GObj** camera_out, GObj** sprite_out, s32 low_priority);
 
-void Unk80371FB0::func_ovl8_80372250(s16* arg1, SYColorRGBA* arg2, s32 arg3)
+void Unk80371FB0::func_ovl8_80372250(DBMenuPosition* arg1, SYColorRGBA* arg2, s32 arg3)
 {
 	func_ovl8_80377AEC(this->func_ovl8_80371CB8(), arg1, arg2, arg3);
 }
@@ -69,7 +69,7 @@ void Unk80371FB0::func_ovl8_803722A0(Sprite* arg1, DBMenuPosition* arg2, Vec2h* 
 	func_ovl8_803787C0(arg1, this->func_ovl8_80371CB8(), arg2, arg3);
 }
 
-void Unk80371FB0::func_ovl8_803722F0(s16* arg1)
+void Unk80371FB0::func_ovl8_803722F0(DBMenuPosition* arg1)
 {
 	SYColorRGBA D_ovl8_80388C98 = { 255, 255, 255, 255 };
 

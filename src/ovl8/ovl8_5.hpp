@@ -1,11 +1,11 @@
 #ifndef _OVL8_5_H
 #define _OVL8_5_H
 
-#include "ovl8/ovl8_9.hpp"
+#include "ovl8_9.hpp"
 
 class Unk80372790_Unk28 : virtual public ovl8_803717E0, virtual public Unk8037C2D0 {
 public:
-    Unk80372790_Unk28* func_ovl8_80373350(Unk80372790* arg1, UnkA1* arg2);
+    static void* func_ovl8_80373350(Unk80372790* arg1, UnkA1* arg2);
     Unk80372790_Unk28();
     Unk80372790_Unk28(UnkA1* arg1, Unk80372790* arg2);
 

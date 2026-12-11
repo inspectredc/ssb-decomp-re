@@ -1,14 +1,13 @@
 #include "ovl8_11.hpp"
 
-Unk8037C710* Unk8037C710::func_ovl8_8037C660(Unk80372790* arg0, UnkA1* arg1) {
-    void* raw;
+void* Unk8037C710::func_ovl8_8037C660(Unk80372790* arg0, UnkA1* arg1) {
+    UNUSED s32 pad = 0;
     Sprite* sp34;
     Sprite* sp30;
 
     func_ovl8_8037C6DC(arg1, &sp34, &sp30);
 
-    raw = ::operator new(sizeof(Unk8037C710));
-    return new (raw) Unk8037C710(arg1, sp34, sp30, arg0);
+    return new Unk8037C710(arg1, sp34, sp30, arg0);
 }
 
 void Unk8037C710::func_ovl8_8037C6DC(UnkA1* arg0, Sprite** arg1, Sprite** arg2) {

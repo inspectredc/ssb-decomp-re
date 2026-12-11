@@ -1,7 +1,7 @@
-#include "ovl8/ovl8_2.hpp"
-#include "ovl8/ovl8_4.hpp"
-#include "ovl8/ovl8_10.hpp"
-#include "ovl8/ovl8_13.hpp"
+#include "ovl8_2.hpp"
+#include "ovl8_4.hpp"
+#include "ovl8_10.hpp"
+#include "ovl8_13.hpp"
 extern "C"
 {
 #include <sys/objhelper.h>
@@ -19,11 +19,9 @@ Unk80372790::Unk80372790(UnkA1* arg3)
 	func_ovl8_80373308(arg3);
 }
 
-Unk80372790* Unk80372790::func_ovl8_80372908(UnkA1* arg1)
+void* Unk80372790::func_ovl8_80372908(Unk80372790* arg0, UnkA1* arg1)
 {
-	void* raw = (Unk80372790*)new u8[sizeof(Unk80372790)];
-
-	return new (raw) Unk80372790(arg1);
+	return new Unk80372790(arg1);
 }
 
 Unk80372790::~Unk80372790()
@@ -73,7 +71,7 @@ void Unk80372790::func_ovl8_80371ACC(GObj* /* arg1 */)
 	if ((Unk8037C3C0::D_ovl8_8038A1BC == 0) && (func_ovl8_8037D384() != 0))
 	{
 		func_ovl8_8037D3AC(&sp1C);
-		if (sp1C.button_tap & this->unk30)
+		if (sp1C.button_tap & this->unk2C.unk4)
 		{
 			if (func_ovl8_80372B98(&sp1C) == 0)
 			{
@@ -107,7 +105,7 @@ void Unk80372790::func_ovl8_80372C00()
 	Vec2h sp30;
 
 	func_ovl8_8037726C(&sp30);
-	while (func_ovl8_80377244() & this->unk30)
+	while (func_ovl8_80377244() & this->unk2C.unk4)
 	{
 		func_ovl8_8037726C(&sp34);
 		if ((sp34.x != sp30.x) || (sp34.y != sp30.y))
@@ -232,9 +230,9 @@ s32 Unk80372790::func_ovl8_80373044(menuCursorStruct* arg1)
 
 s32 Unk80372790::func_ovl8_8037C344(s32 arg1, void* arg2)
 {
-	if (this->unk24 != NULL)
+	if (this->ovl84unk24 != NULL)
 	{
-		return this->unk24(arg1, arg2);
+		return this->ovl84unk24(arg1, arg2);
 	}
 	return 0;
 }
@@ -243,7 +241,7 @@ void Unk80372790::func_ovl8_80371DD0() { ovl8_803717E0::func_ovl8_80371DD0(); }
 
 void Unk80372790::func_ovl8_80371DDC() { ovl8_803717E0::func_ovl8_80371DDC(); }
 
-void Unk80372790::func_ovl8_80373158(s32 (*arg1)(s32, void*)) { this->unk24 = arg1; }
+void Unk80372790::func_ovl8_80373158(s32 (*arg1)(s32, void*)) { this->ovl84unk24 = arg1; }
 
 Unk80372790_Unk28* Unk80372790::func_ovl8_80373160() { return this->unk28; }
 
@@ -335,7 +333,7 @@ void Unk80372790::func_ovl8_80371E1C(void)
 void Unk80372790::func_ovl8_80373308(UnkA1* arg1)
 {
 	this->unk28 = NULL;
-	this->unk24 = NULL;
+	this->ovl84unk24 = NULL;
 
 	func_ovl8_8037C3AC(this);
 }
